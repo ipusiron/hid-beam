@@ -266,6 +266,12 @@ class TestPayloadAndHeaders(ServerTestBase):
         self.assertEqual(r.headers.get("X-Frame-Options"), "DENY")
         self.assertEqual(r.headers.get("X-Content-Type-Options"), "nosniff")
 
+    def test_sensitive_responses_are_not_cached(self):
+        for path in ("/", "/not-a-page"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertTrue(response.cache_control.no_store)
+
 
 class TestPayloadMode(ServerTestBase):
     def test_preview_payload_shows_fingerprint(self):
