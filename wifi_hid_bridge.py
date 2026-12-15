@@ -675,6 +675,8 @@ def _security_headers(resp):
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["X-Frame-Options"] = "DENY"
     resp.headers["Referrer-Policy"] = "no-referrer"
+    # 入力内容やセッション固有の画面をHTTPキャッシュに保存させない。
+    resp.cache_control.no_store = True
     return resp
 
 
